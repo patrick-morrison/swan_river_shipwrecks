@@ -13,8 +13,10 @@ popup = glue('<b>{shipwrecks$Name}</b></br>
 
 
 map <- leaflet(shipwrecks, options = leafletOptions(preferCanvas = TRUE)) %>% 
-  addProviderTiles(providers$CartoDB.Voyager,
-                   options = providerTileOptions(minZoom = 8, maxZoom = 17),
+  addTiles(
+                   urlTemplate = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=cb1_2myl_1_31461085fa422f814744aaaf",
+                   attribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+                   options = tileOptions(minZoom = 8, maxZoom = 17),
                    group="basemap") %>% 
   groupOptions("basemap", zoomLevels = 0:18) %>% 
   addCircleMarkers(popup = popup,
